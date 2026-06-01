@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>HamzyStore – Pre-Order Modern</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #050b14 0%, #0a1424 100%);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding: 40px 24px;
+      position: relative;
+    }
+
+    /* Background grid & glow (sama seperti halaman produk) */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(0, 180, 255, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pulse-ball-bg {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(45,212,191,0.15), rgba(0,0,0,0));
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      z-index: 0;
+      top: 20%;
+      right: 10%;
+      animation: pulseBg 4s infinite alternate;
+    }
+    @keyframes pulseBg {
+      0% { opacity: 0.3; transform: scale(0.9); }
+      100% { opacity: 0.7; transform: scale(1.2); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* Header toko (opsional) */
+    .store-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .store-name {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, #2dd4bf, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+    }
+
+    /* Pre-Order Section */
+    .preorder-section {
+      background: rgba(10, 30, 45, 0.55);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      padding: 36px 28px;
+      margin: 40px 0;
+      transition: 0.3s;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.4);
+    }
+    .preorder-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .preorder-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, #ffffff, #2dd4bf, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .preorder-header p {
+      color: #b0d0f0;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+    .preorder-form {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .form-group {
+      flex: 1;
+      min-width: 200px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #caf0f8;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 18px;
+      background: rgba(0, 20, 30, 0.75);
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      border-radius: 30px;
+      color: white;
+      font-size: 1rem;
+      transition: 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: #2dd4bf;
+      box-shadow: 0 0 0 3px rgba(45,212,191,0.2);
+    }
+    .form-group textarea {
+      resize: vertical;
+      border-radius: 24px;
+    }
+    .btn-preorder {
+      background: linear-gradient(95deg, #0f766e, #14b8a6);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: auto;
+      margin: 8px auto 0;
+    }
+    .btn-preorder:hover {
+      transform: scale(1.02);
+      background: #0f766e;
+      box-shadow: 0 8px 18px rgba(15,118,110,0.5);
+    }
+
+    /* Footer opsional */
+    .footer {
+      text-align: center;
+      padding: 30px 0 20px;
+      border-top: 1px solid rgba(45,212,191,0.2);
+      margin-top: 40px;
+      color: #7d9fcf;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 700px) {
+      .preorder-section {
+        padding: 24px 20px;
+      }
+      .preorder-header h2 {
+        font-size: 1.6rem;
+      }
+      .store-name {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="pulse-ball-bg"></div>
+<div class="container">
+  <div class="store-header">
+    <div class="store-name">✦ HamzyStore ✦</div>
+  </div>
+
+  <!-- ========== PRE-ORDER SECTION ========== -->
+  <div class="preorder-section" id="preorder">
+    <div class="preorder-header">
+      <h2>✧ Pre-Order Yuk! ✧</h2>
+      <p>Mau produk yang belum tersedia? Atau custom request? Isi aja di bawah, nanti admin kita chat via WhatsApp.</p>
+    </div>
+    <form id="preorderForm" class="preorder-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama kamu</label>
+          <input type="text" id="poName" placeholder="contoh: Rizky" required>
+        </div>
+        <div class="form-group">
+          <label>Produk yang diinginkan</label>
+          <select id="poProduct">
+            <option value="Panel Pterodactyl">Panel Pterodactyl (RAM custom)</option>
+            <option value="APK Holow Execution">APK Holow Execution (role apa saja)</option>
+            <option value="Murbuild APK Private">Murbuild APK Private</option>
+            <option value="Custom / Lainnya">Custom / Lainnya (tulis di catatan)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Spesifikasi / jumlah</label>
+          <input type="text" id="poSpec" placeholder="misal: 4GB RAM / Perma VIP">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Catatan tambahan (opsional)</label>
+        <textarea id="poNote" rows="2" placeholder="Tulis detail pesanan atau request lain..."></textarea>
+      </div>
+      <div style="text-align: center;">
+        <button type="submit" class="btn-preorder">📦 Kirim Pre-Order via WhatsApp</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="footer">
+    <p>© 2026 HamzyStore — Pre-Order langsung chat admin, tanpa ribet.</p>
+  </div>
+</div>
+
+<script>
+  // Konfigurasi nomor WhatsApp admin (ganti dengan nomor Anda)
+  const waNumber = "6285795811072";
+
+  function openWA(message) {
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
+  }
+
+  const preorderForm = document.getElementById('preorderForm');
+  preorderForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('poName').value.trim();
+    const product = document.getElementById('poProduct').value;
+    const spec = document.getElementById('poSpec').value.trim();
+    const note = document.getElementById('poNote').value.trim();
+
+    if (!name) {
+      alert("Nama kamu wajib diisi ya!");
+      return;
+    }
+
+    let message = `*PRE-ORDER*%0A`;
+    message += `Nama: ${name}%0A`;
+    message += `Produk: ${product}%0A`;
+    if (spec) message += `Spesifikasi: ${spec}%0A`;
+    if (note) message += `Catatan: ${note}%0A`;
+    message += `%0A Mohon diproses, makasih!`;
+
+    openWA(message);
+  });
+</script>
+</body>
+</html>
